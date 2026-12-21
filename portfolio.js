@@ -2,15 +2,15 @@
 const $ = id => document.getElementById(id);
 const prints = [
   {image:'orizaba',title:$('title').textContent,kind:$('kind').textContent,description:$('description').textContent,alt:$('plate').alt},
-  {image:'brazil',title:'Brazil by population',kind:'Census cartogram',
-   description:'On a conventional map of Brazil, Amazonas is hard to miss. On this one, São Paulo takes its place. I resized each state and the Federal District according to the 2022 census, keeping the same five region colors in both views.',
-   alt:'A population cartogram of Brazil beside an equal-area map. São Paulo expands to just over a fifth of the country.'},
+  {image:'brazil',title:'Brazil by Population',kind:'Census cartogram',
+   description:'In 2022, São Paulo accounted for 21.9% of Brazil’s population on just 2.9% of the country’s land. The cartogram scales each state and the Federal District by population.',
+   alt:'A population cartogram alongside an equal-area map of Brazil. São Paulo expands to just over a fifth of the cartogram, while Amazonas shrinks to about 2%.'},
   {image:'chiapas',title:'The Four Guardians of the Confluence',kind:'Fantasy cartography',
-   description:'I turned the mountains of Chiapas into an island and gave each of its four domains a guardian. The monarch butterfly, almost lost among the ridges, marks the beginning of a story about finding your way home.',
-   alt:'A fantasy island inspired by Chiapas, with an air, fire, forest and water guardian, a pilgrim trail and a geographic locator.'},
-  {image:'levant',title:'Levant Basin',kind:'Distance & direction',
-   description:'I centered this map on the Leviathan gas field. Each ring adds 50 kilometers, so you can follow a bearing toward the coast and read the distance along the way. The smaller diagram compares the three fields using estimates from 2013.',
-   alt:'A circular eastern Mediterranean map centered on Leviathan, with Tamar and Aphrodite offshore and places along the coast.'}
+   description:'The mountains, forests and lakes of Chiapas, Mexico, form an imagined island. A pilgrim trail links four domains, each with a guardian inspired by a local landscape.',
+   alt:'An island modeled on the terrain of Chiapas. A gold trail connects the domains of the monarch butterfly, rooster-phoenix, great ape and wolf.'},
+  {image:'levant',title:'Levant Basin',kind:'Distance and direction',
+   description:'The map centers on the Leviathan gas field in the eastern Mediterranean. In 2013, estimated recoverable gas totaled 18 trillion cubic feet at Leviathan and 17 trillion at Tamar and Aphrodite combined.',
+   alt:'A circular eastern Mediterranean map centered on Leviathan, with Tamar and Aphrodite offshore and three cities on land.'}
 ];
 const choices = [...document.querySelectorAll('[data-i]')];
 function exhibit(i, move=true) {
@@ -167,7 +167,7 @@ function redraw(mode) {
       leader.setAttribute('y1',cy);leader.setAttribute('y2',cy+dy);
     }
   }
-  $('mapnote').textContent=view==='geo'?'Land area · Each shape shows its share of Brazil’s territory. Colors identify the five regions.':'Population · Shape size represents the number of people counted in 2022. Distances are distorted.';
+  $('mapnote').textContent=view==='geo'?'The equal-area projection preserves relative land area.':'Area represents population in the 2022 census. Distances are distorted.';
   choose(selected);
 }
 select.onchange=()=>choose(select.value);

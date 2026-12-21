@@ -1,12 +1,12 @@
 # Steven Alvaro · Cartography
 
-[Open the portfolio](https://stevenalvaro67-del.github.io/cartography/)
+[View portfolio](https://stevenalvaro67-del.github.io/cartography/)
 
-Each print has an interactive companion. A selection stays with you when you change views.
+Four print maps with interactive views of terrain, population, imagined landscapes and offshore gas fields.
 
-- [Pico de Orizaba](https://stevenalvaro67-del.github.io/cartography/#orizaba) follows two peaks from a terrain model to Antonio García Cubas’s 1877 railway map. INEGI supplies the elevations. The perspective markers are approximate.
-- [Brazil](https://stevenalvaro67-del.github.io/cartography/#brazil) compares land and population for 26 states and the Federal District. The figures come from IBGE’s 2022 Census, first results, table 2.1.
-- [Chiapas](https://stevenalvaro67-del.github.io/cartography/#chiapas) pairs the imaginary island with the four places that inspired its guardians.
-- [Levant Basin](https://stevenalvaro67-del.github.io/cartography/#levant) measures distance and initial bearing from Leviathan. The gas estimates reflect 2013.
+- [Pico de Orizaba](https://stevenalvaro67-del.github.io/cartography/#orizaba) — Locate Pico de Orizaba and Sierra Negra on the terrain model and on Antonio García Cubas’s 1877 railway map.
+- [Brazil](https://stevenalvaro67-del.github.io/cartography/#brazil) — Compare each state’s share of Brazil’s land area with its share of the population in the 2022 census.
+- [Chiapas](https://stevenalvaro67-del.github.io/cartography/#chiapas) — Follow the pilgrim trail and see which places in Chiapas inspired the four domains.
+- [Levant Basin](https://stevenalvaro67-del.github.io/cartography/#levant) — Measure distances from Leviathan and compare the 2013 estimates of recoverable natural gas for all three fields.
 
-I made the terrain views in ArcGIS Pro and worked with Blender on Chiapas. I used AI assistance for artwork, layout, coding and editing. The prints and interactive maps include their geographic sources.
+Terrain modeling in ArcGIS Pro and fantasy cartography in Blender. AI assistance supported artwork, layout, coding and editing. Each map includes geographic sources.

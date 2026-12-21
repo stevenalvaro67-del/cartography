@@ -92,13 +92,13 @@
     set('summitQuick',peak+' · '+alt(elev));
     set('peakCoords',dms(lat)+' N   ·   '+dms(lon)+' W');
     const story=peak===peaks[0]?{
-      model:'Mexico’s highest summit rises behind Sierra Negra. Look at the ridges running down from the crater, then find the white summit on the railway map.',
-      railway:'The white patch near the lower left is Pico de Orizaba. The railway map covers such a large area that the highest peak in Mexico is easy to miss.',
-      detail:'Look just left of the white summit for “Pico de Orizaba.” The white area belongs to the 1877 illustration and does not measure today’s ice cover.'
+      model:'Pico de Orizaba, Mexico’s highest mountain, rises behind Sierra Negra in this northeast-facing view.',
+      railway:'A small white summit marks Pico de Orizaba in the lower left of the railway map.',
+      detail:'García Cubas placed the name “Pico de Orizaba” immediately to the left of the white summit.'
     }:{
-      model:'The smaller cone in front is Sierra Negra. Even with the vertical exaggeration, it is easy to mistake the summit for a ridge on Pico de Orizaba.',
-      railway:'Look immediately below and to the left of the white summit. Switch to the close-up to see how García Cubas labeled the neighboring cone.',
-      detail:'Find “Sierra Negra” below the name of Pico de Orizaba. Hide the labels for a clear view of the lettering on the 1877 sheet.'
+      model:'Sierra Negra forms the distinct peak in the foreground, southwest of Pico de Orizaba.',
+      railway:'Sierra Negra appears just below and to the left of Pico de Orizaba’s white summit.',
+      detail:'The original lettering places “Sierra Negra” directly below “Pico de Orizaba.”'
     };
     set('peakStory',story[scene]);
     heightsChart(peak,alt);
@@ -109,16 +109,16 @@
   // The island uses artwork locations. The second view uses the actual sites in UTM zone 15N.
   const stories={
     air:{guardian:'Monarch butterfly',domain:'La Sierra de los Caminos del Retorno',english:'Mountains of the Returning Paths',
-      lore:'A monarch sheds a fleck of gold at each turn. When mist hides the trail, the flecks shine through.',
+      lore:'The monarch’s annual return to Mexico inspires the golden trail that guides travelers home through the fog.',
       meaning:'Belonging',stone:'Rock crystal',pin:[238,314,117,363],site:[168,419,164],portrait:[61,38,79]},
     fire:{guardian:'Rooster-phoenix',domain:'La Caldera del Corazón Indomable',english:'Caldera of the Untamed Heart',
-      lore:'Each dawn the rooster-phoenix calls into the crater. The first flower opens in a crack in the ash.',
+      lore:'At the call of the rooster-phoenix, the first flower breaks through the volcanic ash.',
       meaning:'Resilience',stone:'Obsidian',pin:[345,94,205,53],site:[118,57,193],portrait:[68.5,33.5,66]},
     forest:{guardian:'Great ape',domain:'La Selva de los Sueños Vivos',english:'Forest of Living Dreams',
-      lore:'The great ape hangs amber drops from the branches. Inside each one, a child’s dream keeps growing.',
+      lore:'The great ape hangs drops of amber from the canopy. A child’s dream grows inside each drop.',
       meaning:'Imagination',stone:'Amber',pin:[562,156,651,76],site:[590,83,167],portrait:[68.5,33.5,66]},
     water:{guardian:'Ahuizotl-inspired wolf',domain:'La Gruta del Paso de las Almas',english:'Cavern of the Passage of Souls',
-      lore:'The wolf dips its tail into the spring. The paw at its tip takes the hand of the next soul ready to cross.',
+      lore:'A paw at the tip of the wolf’s tail guides souls across the spring. The design draws on the ahuizotl of Mexica mythology.',
       meaning:'Acceptance',stone:'Jadeite',pin:[523,363,645,414],site:[596,399,312],portrait:[68.5,33.5,66]}
   };
   const names=Object.keys(stories);
@@ -248,10 +248,18 @@
     set('placeName',target);
     set('basinQuick',target+' · '+(az===null?'Center of the map':km.toFixed(1)+' km · '+bearing));set('distance',km.toFixed(1)+' km');
     set('bearing',bearing);
-    const description=target==='Leviathan'?'The rings start here. In 2013, Leviathan’s estimate was slightly larger than Tamar and Aphrodite combined.':
-      year?target+' accounted for '+Math.round(100*gas/total)+'% of the three fields’ combined estimate of 35 trillion cubic feet.':
-      'The highlighted bearing runs from Leviathan to the city reference point. The distance extends inland to that point.';
-    set('seaStory',description);
+    const cityNotes={
+      'Beirut':'Beirut is the farthest of the three cities from Leviathan, 4.2 km farther than Khan Younis.',
+      'Khan Younis':'Khan Younis lies in the southern Gaza Strip, south-southeast of Leviathan.',
+      'Nablus':'Nablus lies inland in the West Bank and is the closest of the three cities to Leviathan.'
+    };
+    const fieldNotes={
+      'Leviathan':'Leviathan marks the center of both views. Ring spacing changes from 50 km in the regional view to 10 km in the close-up.',
+      'Aphrodite':'Aphrodite lies northwest of Leviathan, toward Cyprus.',
+      'Tamar':'Discovered in 2009, Tamar lies almost due east of Leviathan.'
+    };
+    const share=year?Math.round(100*gas/total):0;
+    set('seaStory',year ? fieldNotes[target]+(target==='Leviathan'?'':' The field accounted for about '+share+'% of the combined 2013 estimate.') : cityNotes[target]);
     set('ringNote',showRings?'Rings every '+step+' km · True north up':'True north up · '+(regional?'330':'55')+' km radius');
     reserves(target,number=>String(number));
   }

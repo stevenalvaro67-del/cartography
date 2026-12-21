@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ed">
 <title>Steven Alvaro — Cartography</title>
-<meta name="description" content="Four maps by Steven Alvaro. See Pico de Orizaba on an 1877 railway map, explore Brazil’s census, follow four guardians across Chiapas and chart offshore gas fields in the Levant Basin.">
+<meta name="description" content="Steven Alvaro’s cartography portfolio. Four print and interactive maps of Pico de Orizaba, Brazil, Chiapas and the Levant Basin.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23133537'/%3E%3Cpath fill='%23fff8e6' d='M20 1L24 16 39 20 24 24 20 39 16 24 1 20 16 16Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="portfolio.css?v=4">
 <script defer src="states.js"></script>
-<script defer src="portfolio.js?v=3"></script>
+<script defer src="portfolio.js?v=6"></script>
 <script defer src="geography.js"></script>
-<script defer src="explore.js?v=4"></script>
+<script defer src="explore.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to maps</a>
@@ -30,7 +30,7 @@ Steven Alvaro<span>Cartography</span></a>
 <div class="copy" aria-live="polite" aria-atomic="true">
 <div class="eyebrow"><span id="number">01</span><i></i><span id="kind">Historical relief</span></div>
 <h1 id="title">Pico de Orizaba</h1>
-<p id="description">I almost missed Pico de Orizaba on an 1877 map of the Mexican Railway. I draped the sheet over modern terrain and set it beside a model of the volcano. In both views, look for Sierra Negra, the lower of the two peaks.</p>
+<p id="description">A modern terrain model and Antonio García Cubas’s 1877 railway map show how Pico de Orizaba and Sierra Negra rise above the route from Veracruz to Mexico City.</p>
 <div class="actions">
 <a id="try" class="solid" href="#orizaba">Explore map <span aria-hidden="true">↓</span></a>
 <button class="plain" id="enlarge" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg>View print</button>
@@ -42,7 +42,7 @@ Steven Alvaro<span>Cartography</span></a>
 <button data-i="2" aria-pressed="false"><img src="maps/chiapas.webp" alt=""><span><small>03</small>Chiapas</span></button>
 <button data-i="3" aria-pressed="false"><img src="maps/levant.webp" alt=""><span><small>04</small>Levant Basin</span></button>
 </div>
-<noscript><p>Turn on JavaScript to switch prints and explore each map. You can also open each print directly.</p><a href="maps/orizaba.webp">Orizaba</a> · <a href="maps/brazil.webp">Brazil</a> · <a href="maps/chiapas.webp">Chiapas</a> · <a href="maps/levant.webp">Levant Basin</a></noscript>
+<noscript><p>Enable JavaScript for interactive maps or open a print below.</p><a href="maps/orizaba.webp">Orizaba</a> · <a href="maps/brazil.webp">Brazil</a> · <a href="maps/chiapas.webp">Chiapas</a> · <a href="maps/levant.webp">Levant Basin</a></noscript>
 </section>
 <section id="interactive" aria-label="Interactive maps">
 <div class="wrap">
@@ -55,8 +55,8 @@ Steven Alvaro<span>Cartography</span></a>
 <button data-panel="levant" aria-pressed="false">Levant Basin</button>
 </div></div>
 <section id="orizaba" class="activity" aria-labelledby="volcanoTitle">
-<h2 id="volcanoTitle">Two summits, three views</h2>
-<p class="intro">Pick a summit and follow it from the terrain model to the 1877 railway map. The close-up reveals the names printed on the slopes.</p>
+<h2 id="volcanoTitle">Pico de Orizaba and Sierra Negra</h2>
+<p class="intro">Select a summit to compare the terrain model with the 1877 map and a close-up of the original lettering.</p>
 <div class="explorer">
 <div class="visual">
 <div class="switch" role="group" aria-label="Mountain view">
@@ -77,11 +77,11 @@ Steven Alvaro<span>Cartography</span></a>
 <div id="elevations" class="barstack"></div>
 <p id="difference" class="summary"></p>
 </div></div>
-<p class="credits">Summits · INEGI, 2023, table 1.13 &nbsp; / &nbsp; Terrain · ArcGIS Pro, Esri Terrain3D and project DEM &nbsp; / &nbsp; <span lang="es">Plano orográfico</span> · Antonio García Cubas, 1877. The historical sheet is draped over modern relief. Summit marks are approximate in these perspective views.</p>
+<p class="credits">Summits · INEGI, 2023, table 1.13 &nbsp; / &nbsp; Terrain · ArcGIS Pro, Esri Terrain3D and project DEM &nbsp; / &nbsp; <span lang="es">Plano orográfico</span> · Antonio García Cubas, 1877. Summit markers are approximate in perspective views.</p>
 </section>
 <section id="brazil" class="activity" aria-labelledby="explore" hidden>
-<h2 id="explore">Brazil, two ways</h2>
-<p class="intro">How much space does São Paulo take up when each state is sized by its population in the 2022 census? Switch views, then try Amazonas.</p>
+<h2 id="explore">Brazil by Area and Population</h2>
+<p class="intro">Select a state or the Federal District, then switch between land area and population. Colors identify Brazil’s five regions.</p>
 <div class="explorer">
 <div class="visual">
 <div class="switch" role="group" aria-label="Size the shapes by"><button aria-pressed="true" data-view="geo">Land area</button><button aria-pressed="false" data-view="cart">Population</button></div>
@@ -109,8 +109,8 @@ Steven Alvaro<span>Cartography</span></a>
 <p class="credits">IBGE · 2022 Census, first results, table 2.1 · 2022 state boundaries · South America Albers Equal Area · Cartogram after Gastner and colleagues (2018)</p>
 </section>
 <section id="chiapas" class="activity" aria-labelledby="chiTitle" hidden>
-<h2 id="chiTitle">The guardians of Chiapas</h2>
-<p class="intro">Follow the gold trail across the island. Choose a guardian, then switch to Chiapas to see the place that inspired its domain.</p>
+<h2 id="chiTitle">The Guardians of Chiapas</h2>
+<p class="intro">Select a guardian, then switch to the geographic map of Chiapas to locate the landscape behind each domain.</p>
 <div class="explorer">
 <div class="visual">
 <div role="group" class="switch" aria-label="Chiapas view"><button data-chi-view="island" aria-pressed="true">Fantasy island</button><button data-chi-view="state" aria-pressed="false">Chiapas</button></div>
@@ -132,11 +132,11 @@ Steven Alvaro<span>Cartography</span></a>
 </div>
 <button id="nextGuardian" class="arrow"></button>
 </div></div>
-<p id="chiCredit" class="credits">Chiapas DEM · INEGI · CONANP · Smithsonian Global Volcanism Program · AI-assisted artwork. The four stories are original fantasy. Geographic sites are approximate. Only the Chiapas view has a distance scale.</p>
+<p id="chiCredit" class="credits">Chiapas DEM · INEGI · CONANP · Smithsonian Global Volcanism Program · AI-assisted artwork. The guardian stories are fictional. Site locations are approximate. The scale applies only to the geographic map.</p>
 </section>
 <section id="levant" class="activity" aria-labelledby="basinTitle" hidden>
-<h2 id="basinTitle">Bearings from Leviathan</h2>
-<p class="intro">Select a city or a gas field to see its distance and direction from Leviathan. Zoom in on the three discoveries to compare their estimated recoverable gas.</p>
+<h2 id="basinTitle">Distances from the Leviathan Gas Field</h2>
+<p class="intro">Select a gas field or city to measure distance and bearing from Leviathan. The close-up shows the three offshore fields.</p>
 <div class="explorer">
 <div class="visual">
 <div class="switch" role="group" aria-label="Extent of Levant map"><button data-sea-view="region" aria-pressed="true">Levant Basin</button><button data-sea-view="fields" aria-pressed="false">Gas fields</button></div>
@@ -153,11 +153,11 @@ Steven Alvaro<span>Cartography</span></a>
 <div class="line">From Leviathan <strong id="distance"></strong></div>
 <div class="line">Initial bearing <strong id="bearing"></strong></div>
 <p class="story" id="seaStory"></p></div>
-<h4>Recoverable gas in 2013</h4>
-<p class="measure">Estimated trillion cubic feet</p>
+<h4>Estimated recoverable gas</h4>
+<p class="measure">2013 estimates in trillion cubic feet</p>
 <div class="barstack" id="reserves"></div>
 </div></div>
-<p class="credits">Azimuthal equidistant projection centered on Leviathan · Bearings clockwise from true north. Field points are representative. Sources include the U.S. Energy Information Administration (2013), Global Energy Monitor, Natural Earth, GeoNames (CC BY 4.0) and An-Najah National University.</p>
+<p class="credits">Azimuthal equidistant projection centered on Leviathan · Bearings clockwise from true north. Each point represents a field or city as a whole. Sources include the U.S. Energy Information Administration (2013), Global Energy Monitor, Natural Earth, GeoNames (CC BY 4.0) and An-Najah National University.</p>
 </section>
 <div class="footnav"><button id="printMatch" class="arrow">↑ Return to this print</button><button class="arrow" id="nextMap">Next map →</button></div>
 </div></section>
