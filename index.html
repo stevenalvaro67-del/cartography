@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ed">
+<title>Steven Alvaro — Cartography</title>
+<meta name="description" content="Four maps by Steven Alvaro. See Pico de Orizaba on an 1877 railway map, explore Brazil’s census, follow four guardians across Chiapas and chart offshore gas fields in the Levant Basin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23133537'/%3E%3Cpath fill='%23fff8e6' d='M20 1L24 16 39 20 24 24 20 39 16 24 1 20 16 16Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="states.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to maps</a>
+<header id="top"><div class="wrap mast">
+<a href="#top" class="brand" aria-label="Steven Alvaro, cartography">
+<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+<g fill="none" stroke="currentColor"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="15" stroke-dasharray="1 3.712"/><path d="M10 10L38 38M10 38L38 10"/></g>
+<path fill="#a64725" d="M24 0 28 20 48 24 28 28 24 48 20 28 0 24 20 20Z"/><path fill="currentColor" d="M24 0V24L20 20ZM48 24H24L28 20ZM24 48V24L28 28ZM0 24H24L20 28Z"/><circle cx="24" cy="24" r="2" fill="#fff9e8"/></svg>
+Steven Alvaro<span>Cartography</span></a>
+<nav aria-label="Portfolio"><a href="#work">Maps</a><a href="#brazil">Interactive Brazil <span aria-hidden="true">↓</span></a></nav>
+</div></header>
+<main>
+<section class="wrap" id="work" aria-label="Selected maps">
+<div class="feature">
+<button id="art" aria-label="Enlarge Pico de Orizaba" aria-haspopup="dialog"><img id="plate" width="2900" height="1877" src="maps/orizaba.webp" fetchpriority="high" alt="Two terrain views of Pico de Orizaba and Sierra Negra, including the raised 1877 railway map."></button>
+<div class="copy" aria-live="polite" aria-atomic="true">
+<div class="eyebrow"><span id="number">01</span><i></i><span id="kind">Historical relief</span></div>
+<h1 id="title">Pico de Orizaba</h1>
+<p id="description">I almost missed Pico de Orizaba on an 1877 map of the Mexican Railway. I draped the sheet over modern terrain and set it beside a model of the volcano. In both views, look for Sierra Negra, the lower of the two peaks.</p>
+<button class="solid" id="enlarge" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg>View full map</button>
+<a id="try" hidden href="#brazil">Explore the interactive map ↓</a>
+</div></div>
+<div class="choices" role="group" aria-label="Choose a print map">
+<button data-i="0" aria-pressed="true"><img src="maps/orizaba.webp" alt=""><span><small>01</small>Orizaba</span></button>
+<button data-i="1" aria-pressed="false"><img src="maps/brazil.webp" alt=""><span><small>02</small>Brazil</span></button>
+<button data-i="2" aria-pressed="false"><img src="maps/chiapas.webp" alt=""><span><small>03</small>Chiapas</span></button>
+<button data-i="3" aria-pressed="false"><img src="maps/levant.webp" alt=""><span><small>04</small>Levant Basin</span></button>
+</div>
+<noscript><p>Turn on JavaScript to switch prints and use the census map. You can also open each print directly.</p><a href="maps/orizaba.webp">Orizaba</a> · <a href="maps/brazil.webp">Brazil</a> · <a href="maps/chiapas.webp">Chiapas</a> · <a href="maps/levant.webp">Levant Basin</a></noscript>
+</section>
+<section id="brazil" aria-labelledby="explore"><div class="wrap">
+<div class="eyebrow">Interactive map <i></i> 2022 Census</div>
+<h2 id="explore">Brazil, two ways</h2>
+<p class="intro">What happens to São Paulo when each state takes up space according to how many people live there? Switch views, then try Amazonas.</p>
+<div class="explorer">
+<div class="visual">
+<div class="switch" role="group" aria-label="Size the shapes by"><button aria-pressed="true" data-view="geo">Land area</button><button aria-pressed="false" data-view="cart">Population</button></div>
+<div id="mapbox"><svg id="map" viewBox="0 0 700 620" role="group" aria-label="Brazil. Select any state or the Federal District to see its census figures."></svg><div id="tip" hidden></div></div>
+<div id="regions" aria-label="Regions"></div>
+</div>
+<div class="numbers">
+<label for="state">Choose a state or the Federal District</label>
+<select id="state"></select>
+<div class="quick"><button data-code="SP">São Paulo</button><button data-code="AM">Amazonas</button></div>
+<div id="readout" aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="region"></div><h3 id="stateName"></h3>
+<div class="line">Population <strong id="pop"></strong></div>
+<div class="line">Land area <strong id="land"></strong></div>
+<div class="line">People per km² <strong id="density"></strong></div>
+<h4>Share of Brazil’s total</h4>
+<div class="metric">Population <b id="popShare"></b></div><div class="bar"><div id="popBar"></div></div>
+<div class="metric">Land area <b id="landShare"></b></div><div class="bar"><div id="landBar"></div></div>
+<div class="axis"><span>0%</span><span>25%</span></div>
+</div>
+</div>
+</div>
+<p id="mapnote"></p>
+<p class="credits">IBGE · 2022 Census, first results, table 2.1 · 2022 state boundaries · South America Albers Equal Area · Cartogram after Gastner and colleagues (2018)</p>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 Steven Alvaro</span><a href="#top">Back to the maps ↑</a></footer>
+<dialog id="viewer" aria-labelledby="viewTitle">
+<div id="tools"><div id="viewTitle"></div><div class="zoom">
+<button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div id="stage" tabindex="0" aria-label="Map viewer. Zoom with plus or minus. Drag or use the arrow keys to pan. Escape closes the viewer."><img id="full" alt="" draggable="false"></div>
+<div class="help">Scroll or pinch to zoom &nbsp; · &nbsp; Drag to move &nbsp; · &nbsp; Double-click to reset</div>
+</dialog>
+</body></html>
