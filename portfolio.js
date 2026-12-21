@@ -4,7 +4,7 @@ const prints = [
   {image:'orizaba',title:$('title').textContent,kind:$('kind').textContent,description:$('description').textContent,alt:$('plate').alt},
   {image:'brazil',title:'Brazil by population',kind:'Census cartogram',
    description:'On a conventional map of Brazil, Amazonas is hard to miss. On this one, São Paulo takes its place. I resized each state and the Federal District according to the 2022 census, keeping the same five region colors in both views.',
-   alt:'A population cartogram of Brazil beside an equal-area map. São Paulo expands to nearly a fifth of the country.'},
+   alt:'A population cartogram of Brazil beside an equal-area map. São Paulo expands to just over a fifth of the country.'},
   {image:'chiapas',title:'The Four Guardians of the Confluence',kind:'Fantasy cartography',
    description:'I turned the mountains of Chiapas into an island and gave each of its four domains a guardian. The monarch butterfly, almost lost among the ridges, marks the beginning of a story about finding your way home.',
    alt:'A fantasy island inspired by Chiapas, with an air, fire, forest and water guardian, a pilgrim trail and a geographic locator.'},
@@ -95,7 +95,7 @@ stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>fingers.de
 
 // Both sets of state outlines are drawn from the same layers as the printed plate.
 const svg=$('map'), select=$('state'), codes=Object.keys(states).sort((a,b)=>states[a].name.localeCompare(states[b].name,'pt'));
-const paths={},labels={},tip=$('tip'), regions=new Map();
+const leaders={},paths={},labels={},tip=$('tip'), regions=new Map();
 const shape=type=>document.createElementNS('http://www.w3.org/2000/svg',type);
 let view='geo',selected='SP';
 function tooltip(code) {
@@ -121,7 +121,14 @@ for(const code of codes) {
   label.setAttribute('stroke',s.color);
   svg.append(p);
 }
+for(const code of codes) {
+  leaders[code]=shape('line');svg.append(leaders[code]);
+}
 for(const code of codes)svg.append(labels[code]);
+const offsets={
+  geo:{RN:[58,-22],PB:[68,-4],PE:[106,10],AL:[55,14],SE:[46,32],ES:[52,7],RJ:[47,25]},
+  cart:{AC:[-43,16],RR:[-36,-16],AP:[30,-23],MS:[-49,0]}
+};
 for(const region of ['North','Northeast','Central-West','Southeast','South']) {
   const chip=document.createElement('span'),swatch=document.createElement('i');
   swatch.style.background=regions.get(region);chip.append(swatch,region);$('regions').append(chip);
@@ -132,6 +139,7 @@ function choose(code) {
   const s=states[code];
   for(const k of codes)paths[k].setAttribute('aria-pressed',k===code);
   $('stateName').textContent=s.name;
+  $('selection').textContent=s.name+' · '+(view==='geo'?fmt(s.area)+' km²':fmt(s.people)+' residents');
   $('region').textContent=s.region+' · '+code;
   $('land').textContent=fmt(s.area)+' km²';
   $('pop').textContent=fmt(s.people);
@@ -148,8 +156,16 @@ function redraw(mode) {
     const [d,cx,cy]=states[code][view];
     paths[code].setAttribute('d',d);
     const label=labels[code];
-    label.setAttribute('x',cx);label.setAttribute('y',cy);
-    label.style.display=view==='geo'&&['AL','SE','DF','PB','RN','ES','RJ'].includes(code)?'none':'';
+    const [dx,dy]=offsets[view][code]||[0,0], leader=leaders[code];
+    label.setAttribute('x',cx+dx);label.setAttribute('y',cy+dy);
+    label.style.display=view==='geo'&&code==='DF'?'none':'';
+    const outside=!!(dx||dy);
+    label.classList.toggle('outside',outside);
+    leader.style.display=outside?'':'none';
+    if(outside){
+      leader.setAttribute('x1',cx);leader.setAttribute('x2',cx+dx-Math.sign(dx)*14);
+      leader.setAttribute('y1',cy);leader.setAttribute('y2',cy+dy);
+    }
   }
   $('mapnote').textContent=view==='geo'?'Land area · Each shape shows its share of Brazil’s territory. Colors identify the five regions.':'Population · Shape size represents the number of people counted in 2022. Distances are distorted.';
   choose(selected);
