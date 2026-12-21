@@ -274,3 +274,11 @@ dialog[open]{display:grid;grid-template-rows:auto 1fr auto}body:has(dialog[open]
   #chapters button{font-size:13px}
   #guardian .line strong{max-width:58%}
 }
+.mobileValue{display:none}
+@media(max-width:760px){
+  .mobileValue{display:block;margin:5px 0 0;text-align:center;font-size:15px;font-weight:600;line-height:1.4}
+  #levant .drawing{margin-inline:-3%}
+  .under{padding-block:3px}
+  .pin .pinText{letter-spacing:-.015em}
+  #sea .rangeLabel{font-size:18px}
+}

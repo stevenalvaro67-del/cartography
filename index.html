@@ -7,11 +7,11 @@
 <title>Steven Alvaro — Cartography</title>
 <meta name="description" content="Four maps by Steven Alvaro. See Pico de Orizaba on an 1877 railway map, explore Brazil’s census, follow four guardians across Chiapas and chart offshore gas fields in the Levant Basin.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23133537'/%3E%3Cpath fill='%23fff8e6' d='M20 1L24 16 39 20 24 24 20 39 16 24 1 20 16 16Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="portfolio.css?v=3">
+<link rel="stylesheet" href="portfolio.css?v=4">
 <script defer src="states.js"></script>
 <script defer src="portfolio.js?v=3"></script>
 <script defer src="geography.js"></script>
-<script defer src="explore.js?v=3"></script>
+<script defer src="explore.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to maps</a>
@@ -64,6 +64,7 @@ Steven Alvaro<span>Cartography</span></a>
 <button data-peak-view="railway" aria-pressed="false">1877 map</button>
 <button data-peak-view="detail" aria-pressed="false">Close-up</button></div>
 <div class="drawing"><svg id="peaks" viewBox="0 0 720 510" role="group" aria-label="Choose a summit on the relief"></svg></div>
+<p id="summitQuick" class="mobileValue"></p>
 <div class="under"><span id="peakNote"></span><label><input id="peakLabels" type="checkbox" checked> Labels</label></div>
 </div>
 <div class="numbers">
@@ -80,7 +81,7 @@ Steven Alvaro<span>Cartography</span></a>
 </section>
 <section id="brazil" class="activity" aria-labelledby="explore" hidden>
 <h2 id="explore">Brazil, two ways</h2>
-<p class="intro">What happens to São Paulo when each state takes up space according to how many people live there? Switch views, then try Amazonas.</p>
+<p class="intro">How much space does São Paulo take up when each state is sized by its population in the 2022 census? Switch views, then try Amazonas.</p>
 <div class="explorer">
 <div class="visual">
 <div class="switch" role="group" aria-label="Size the shapes by"><button aria-pressed="true" data-view="geo">Land area</button><button aria-pressed="false" data-view="cart">Population</button></div>
@@ -140,6 +141,7 @@ Steven Alvaro<span>Cartography</span></a>
 <div class="visual">
 <div class="switch" role="group" aria-label="Extent of Levant map"><button data-sea-view="region" aria-pressed="true">Levant Basin</button><button data-sea-view="fields" aria-pressed="false">Gas fields</button></div>
 <div class="drawing"><svg id="sea" viewBox="0 0 720 620" role="group" aria-label="Select a city or an offshore field"></svg></div>
+<p id="basinQuick" class="mobileValue"></p>
 <div class="under"><span id="ringNote"></span><label><input id="rangeToggle" type="checkbox" checked> Rings</label></div>
 </div>
 <div class="numbers">

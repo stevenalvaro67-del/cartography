@@ -22,7 +22,7 @@
       <circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
       <circle class="core" cx="${x}" cy="${y}" r="${d}"/>
       ${on?circle(x,y,d+5,'orbit'):''}
-      <rect x="${a-width/2}" y="${b-27}" rx="6" width="${width}" height="54" fill="transparent"/>
+      <rect x="${a-width/2}" y="${b-35}" rx="6" width="${width}" height="70" fill="transparent"/>
       <rect class="pinLabel" x="${a-width/2}" y="${b-18}" rx="5" width="${width}" height="36"/>
       ${textAt(a,b+7,label,'pinText')}</g>`;
   }
@@ -89,6 +89,7 @@
     draw('peaks',art,choosePeak);
     set('peakNote',frame.caption);
     set('peakName',peak);
+    set('summitQuick',peak+' · '+alt(elev));
     set('peakCoords',dms(lat)+' N   ·   '+dms(lon)+' W');
     const story=peak===peaks[0]?{
       model:'Mexico’s highest summit rises behind Sierra Negra. Look at the ridges running down from the crater, then find the white summit on the railway map.',
@@ -109,16 +110,16 @@
   const stories={
     air:{guardian:'Monarch butterfly',domain:'La Sierra de los Caminos del Retorno',english:'Mountains of the Returning Paths',
       lore:'A monarch sheds a fleck of gold at each turn. When mist hides the trail, the flecks shine through.',
-      meaning:'Belonging',stone:'Rock crystal',pin:[238,314,117,363],site:[168,419,164],portrait:[68,37,72]},
+      meaning:'Belonging',stone:'Rock crystal',pin:[238,314,117,363],site:[168,419,164],portrait:[61,38,79]},
     fire:{guardian:'Rooster-phoenix',domain:'La Caldera del Corazón Indomable',english:'Caldera of the Untamed Heart',
       lore:'Each dawn the rooster-phoenix calls into the crater. The first flower opens in a crack in the ash.',
-      meaning:'Resilience',stone:'Obsidian',pin:[345,94,205,53],site:[144,62,190],portrait:[64,32,68]},
+      meaning:'Resilience',stone:'Obsidian',pin:[345,94,205,53],site:[118,57,193],portrait:[68.5,33.5,66]},
     forest:{guardian:'Great ape',domain:'La Selva de los Sueños Vivos',english:'Forest of Living Dreams',
       lore:'The great ape hangs amber drops from the branches. Inside each one, a child’s dream keeps growing.',
-      meaning:'Imagination',stone:'Amber',pin:[562,156,651,76],site:[590,83,167],portrait:[66,32,67]},
+      meaning:'Imagination',stone:'Amber',pin:[562,156,651,76],site:[590,83,167],portrait:[68.5,33.5,66]},
     water:{guardian:'Ahuizotl-inspired wolf',domain:'La Gruta del Paso de las Almas',english:'Cavern of the Passage of Souls',
       lore:'The wolf dips its tail into the spring. The paw at its tip takes the hand of the next soul ready to cross.',
-      meaning:'Acceptance',stone:'Jadeite',pin:[523,363,645,414],site:[596,399,312],portrait:[65,32,66]}
+      meaning:'Acceptance',stone:'Jadeite',pin:[523,363,645,414],site:[596,399,312],portrait:[68.5,33.5,66]}
   };
   const names=Object.keys(stories);
   const titleCase=s=>s[0].toUpperCase()+s.slice(1);
@@ -221,8 +222,8 @@
     if (showRings){
       for(let r=step;r<(regional?330:55);r+=step){
         marks+=circle(360,310,r*scale,'range');
-        const θ=regional?(r===150?-Math.PI/6:-Math.PI/4):Math.PI/5;
-        const lx=360+r*scale*Math.sin(θ),ly=310-r*scale*Math.cos(θ);
+        const angle=regional?(r===150?-Math.PI/6:-Math.PI/4):Math.PI/5;
+        const lx=360+r*scale*Math.sin(angle),ly=310-r*scale*Math.cos(angle);
         if (regional && [150,250].includes(r) || !regional && [20,40].includes(r))
           marks+=textAt(lx,ly+4,r+' km','rangeLabel');
       }
@@ -244,7 +245,8 @@
     draw('sea',marks,pickPlace);
     $('destination').value=target;
     set('placeType',year?'Offshore field · Discovered '+year:'City · '+(target==='Beirut'?'Lebanon':'Palestine'));
-    set('placeName',target);set('distance',km.toFixed(1)+' km');
+    set('placeName',target);
+    set('basinQuick',target+' · '+(az===null?'Center of the map':km.toFixed(1)+' km · '+bearing));set('distance',km.toFixed(1)+' km');
     set('bearing',bearing);
     const description=target==='Leviathan'?'The rings start here. In 2013, Leviathan’s estimate was slightly larger than Tamar and Aphrodite combined.':
       year?target+' accounted for '+Math.round(100*gas/total)+'% of the three fields’ combined estimate of 35 trillion cubic feet.':
