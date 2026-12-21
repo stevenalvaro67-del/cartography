@@ -13,7 +13,7 @@ const prints = [
    alt:'A circular eastern Mediterranean map centered on Leviathan, with Tamar and Aphrodite offshore and places along the coast.'}
 ];
 const choices = [...document.querySelectorAll('[data-i]')];
-function exhibit(i) {
+function exhibit(i, move=true) {
   const item=prints[i];
   $('number').textContent='0'+(i+1);
   for (const id of ['title','kind','description']) $(id).textContent=item[id];
@@ -22,9 +22,9 @@ function exhibit(i) {
   $('plate').classList.toggle('square',i===2);
   $('title').classList.toggle('long',i===2);
   $('art').setAttribute('aria-label','Enlarge '+item.title);
-  $('try').hidden=i!==1;
+  $('try').href=$('browse').href='#'+item.image;
   choices.forEach((button,j)=>button.setAttribute('aria-pressed',j===i));
-  if (window.innerWidth<=760) $('work').scrollIntoView({block:'start'});
+  if (move && window.innerWidth<=760) $('work').scrollIntoView({block:'start'});
 }
 choices.forEach((button,i)=>button.onclick=()=>exhibit(i));
 
